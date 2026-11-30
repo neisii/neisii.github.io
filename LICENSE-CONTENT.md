@@ -18,4 +18,4 @@
 
 ---
 
-Posts, project write-ups, and images on this site are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Credit "Baek Ga-hui (neisii)" with a link to the original page, no commercial use, no derivatives. The site code is licensed under the Apache License 2.0 (see `LICENSE`).
+Posts, project write-ups, and images on this site are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Credit "BAEK Gahui (neisii)" with a link to the original page, no commercial use, no derivatives. The site code is licensed under the Apache License 2.0 (see `LICENSE`).
