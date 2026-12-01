@@ -17,6 +17,8 @@ export default defineConfig({
   // 실무 사례 프로젝트 페이지는 HarnessNaroo 페이지의 '실무에서 만든 것' 섹션으로 합쳤다(2026-12-01).
   redirects: {
     '/projects/ai-dlc-si-portfolio': '/projects/harness-naroo/#practice',
+    // 실무 사례 공개 글도 같은 섹션과 내용이 겹쳐 지웠다(2026-12-02).
+    '/posts/ai-dlc-si-portfolio': '/projects/harness-naroo/#practice',
   },
   base: isUserSite ? '/' : `/${repo}/`,
   site: isUserSite ? `https://${host}` : `https://${host}/${repo}`,
