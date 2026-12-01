@@ -15,19 +15,26 @@ export type Project = {
   imageAlt?: string;
   imageMode?: 'portrait' | 'wide';
   links: { label: string; href: string }[];
+  /** 있으면 '작업에 대하여' 대신 섹션별로 보여 준다(id는 #앵커). */
+  sections?: { id: string; heading: string; body: string }[];
 };
 
 export const projects: Project[] = [
   {
     slug: 'harness-naroo', name: 'HARNESSNAROO', date: '2026-11-22',
-    title: 'AI 에이전트의 결과가 전체와 맞물리는지 확인하기', period: '2026 — 진행 중', type: '개발 도구 · Claude Code 플러그인',
-    summary: 'AI 에이전트가 "완료"라고 한 결과가 시스템 전체의 정합성을 깨지 않는지 확인하는 Claude Code 하네스.',
+    title: 'AI 에이전트의 결과가 전체와 맞물리는지 확인하기', period: '2026.07 — 진행 중', type: '실무 개발 체계 · Claude Code 플러그인',
+    summary: 'SI 실무에서 만든 AI 개발 체계와, 그 핵심을 일반화해 공개한 Claude Code 플러그인.',
     description: 'SI 사업에서 AI 세션 여러 개로 화면을 개발하며 쌓은 규칙을 Claude Code 플러그인으로 정리해 공개했다. 청사진을 사람이 승인하기 전에는 구현하지 않고, 확인한 것만 확인했다고 쓰며, 커밋 전에 작업 대화를 물려받지 않은 AI가 다시 검증한다. 되돌릴 수 없는 일, 모호한 요구, 사람이 정할 업무 결정 앞에서는 멈추고 묻는다. 0.2.0부터 여러 세션을 사람의 결정 아래 나눠 쓰는 구성과 초심자 안내서를 넣었고, 공개 저장소에서 실무자 세션 넷이 서로 영향을 주는 작업을 끝까지 다루는 시험을 거쳤다.',
-    color: '#e8eae6', mark: '◎', role: '개인 프로젝트 · 설계 및 개발', stack: ['Claude Code 플러그인', 'Python', 'Markdown 규칙', 'Mermaid'],
+    sections: [
+      { id: 'practice', heading: '실무에서 만든 것 (2026.07 — 10)', body: '처음 맡은 구축형 SI에 도메인 경험 없이 투입돼, AI 세션 여러 개를 역할별로 운영하는 개발 체계를 스스로 만들었다. 규칙 문서 13개·스킬 27개·도구 31개로 키웠고, 결정·규칙 수정·도구 제작 권한을 각각 한 세션에 모은 역할 세션 7개와 서비스별 구현 세션을 10분 주기 자동 점검과 함께 운영했다. 담당 34개 화면 가운데 26개 화면은 시나리오 검증 결과를 냈고, 인계 문서 52편을 남겼다. 실무 사례 사이트에는 성과, 원칙, 경과, 하네스, 사례, 효과와 한계를 정리했다.' },
+      { id: 'harness', heading: '공개판 HarnessNaroo (2026.11 —)', body: 'SI 사업에서 AI 세션 여러 개로 화면을 개발하며 쌓은 규칙을 Claude Code 플러그인으로 정리해 공개했다. 청사진을 사람이 승인하기 전에는 구현하지 않고, 확인한 것만 확인했다고 쓰며, 커밋 전에 작업 대화를 물려받지 않은 AI가 다시 검증한다. 되돌릴 수 없는 일, 모호한 요구, 사람이 정할 업무 결정 앞에서는 멈추고 묻는다. 0.2.0부터 여러 세션을 사람의 결정 아래 나눠 쓰는 구성과 초심자 안내서를 넣었고, 공개 저장소에서 실무자 세션 넷이 서로 영향을 주는 작업을 끝까지 다루는 시험을 거쳤다.' },
+    ],
+    color: '#e8eae6', mark: '◎', role: '실무 개발 체계 설계·운영 · 공개판 설계 및 개발', stack: ['Claude Code', 'AI-DLC', 'Spring Boot', 'Playwright', 'Python', 'Markdown 규칙'],
     links: [
       { label: 'GitHub 저장소', href: 'https://github.com/neisii/harness-naroo' },
       { label: '5분 맛보기', href: 'https://github.com/neisii/harness-naroo/blob/main/QUICKSTART.md' },
-      { label: '바탕이 된 실무 사례', href: 'https://neisii.github.io/projects/ai-dlc-si-portfolio/' },
+      { label: '실무 사례 사이트', href: 'https://neisii.github.io/ai-dlc-si-portfolio/' },
+      { label: '실무 사례 사이트 저장소', href: 'https://github.com/neisii/ai-dlc-si-portfolio' },
     ],
   },
   {
@@ -108,18 +115,6 @@ export const projects: Project[] = [
     description: 'OpenWeather, WeatherAPI, Open-Meteo를 병렬 조회해 필드별 가중치로 집계한다. 제공자 응답이 실패하거나 이상값이면 가중치를 재분배해 가능한 데이터로 응답하도록 했다. 현재 날씨와 3일 예보, 도시 목록, 헬스 체크 API를 제공하고 캐시와 API 키 인증을 적용했다.',
     color: '#e8eaf0', mark: '⌁', role: '개인 프로젝트 · 백엔드 개발', stack: ['Cloudflare Workers', 'TypeScript', 'Vitest', 'Wrangler'],
     links: [{ label: '프로덕션 API', href: 'https://weather-proxy.neisii.workers.dev' }, { label: 'GitHub 저장소', href: 'https://github.com/neisii/weather-proxy' }],
-  },
-  {
-    slug: 'ai-dlc-si-portfolio', name: 'AI-DLC SI PORTFOLIO', date: '2026-11-06',
-    title: 'AI-DLC 개발 체계 구축 (SI 실무 사례)', period: '2026.07 — 10', type: '실무 사례 · 웹 포트폴리오',
-    summary: '준공공 커머스 차세대 구축 사업(계약 도메인)에서 AI 개발 체계를 스스로 세워 담당 34개 화면의 구현을 일정보다 한 달 앞당긴 실무 사례.',
-    description: '처음 맡은 구축형 SI에 도메인 경험 없이 투입돼, AI 세션 여러 개를 역할별로 운영하는 개발 체계를 스스로 만들었다. 규칙 문서 13개·스킬 27개·도구 31개로 키웠고, 결정·규칙 수정·도구 제작 권한을 각각 한 세션에 모은 역할 세션 7개와 서비스별 구현 세션을 10분 주기 자동 점검과 함께 운영했다. 담당 34개 화면 가운데 26개 화면은 시나리오 검증 결과를 냈고, 인계 문서 52편을 남겼다. 사이트에는 성과, 원칙, 경과, 하네스, 사례, 효과와 한계를 정리했다. 이 경험을 누구나 쓸 수 있게 일반화한 도구가 harness-naroo다.',
-    color: '#e7e9ef', mark: '↗', role: '실무 · 개발 체계 설계와 운영', stack: ['Claude Code', 'AI-DLC', 'Spring Boot', 'Playwright'],
-    links: [
-      { label: '포트폴리오 사이트', href: 'https://neisii.github.io/ai-dlc-si-portfolio/' },
-      { label: 'GitHub 저장소', href: 'https://github.com/neisii/ai-dlc-si-portfolio' },
-      { label: '공개 도구로 만든 것: harness-naroo', href: 'https://neisii.github.io/projects/harness-naroo/' },
-    ],
   },
   {
     slug: 'ai-development-orchestrator', name: 'AI DEVELOPMENT ORCHESTRATOR', date: '2026-11-06',
