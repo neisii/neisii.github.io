@@ -34,7 +34,6 @@ export const projects: Project[] = [
       { label: 'GitHub 저장소', href: 'https://github.com/neisii/harness-naroo' },
       { label: '5분 맛보기', href: 'https://github.com/neisii/harness-naroo/blob/main/QUICKSTART.md' },
       { label: '실무 사례 사이트', href: 'https://neisii.github.io/ai-dlc-si-portfolio/' },
-      { label: '실무 사례 사이트 저장소', href: 'https://github.com/neisii/ai-dlc-si-portfolio' },
     ],
   },
   {
