@@ -8,7 +8,7 @@ const post = await getCollection('posts').then((items) => items.find((item) => i
 if (!post) throw new Error(`Post not found for slug: ${slug}`);
 const { Content, headings } = await post.render();
 ---
-<PostLayout title={post.data.title} description={post.data.description ?? ''}>
+<PostLayout title={post.data.title} description={post.data.description ?? ''} date={post.data.date}>
   <div class="archive-shell page-shell article-shell">
     <a class="back-link" href={sitePath('/posts/')}>← 글 목록</a>
     <article>

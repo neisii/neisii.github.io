@@ -5,7 +5,7 @@ import { projects } from '../../data/projects';
 export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props;
 ---
-<BaseLayout title={project.title} description={project.summary}>
+<BaseLayout title={project.title} description={project.summary} image={project.image}>
   <article class="archive-shell page-shell project-detail">
     <a class="back-link" href={sitePath('/projects/')}>← 프로젝트 목록</a>
     <div class:list={['detail-cover', 'project-cover', { 'has-image': Boolean(project.image), wide: project.imageMode === 'wide' }]} style={`--cover:${project.color}`}>
