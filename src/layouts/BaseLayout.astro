@@ -2,7 +2,7 @@
 import Seo from '../components/Seo.astro';
 import '../styles/global.css';
 import { sitePath, siteBase } from '../lib/paths';
-import { SITE_NAME, SITE_DESCRIPTION } from '../lib/site';
+import { SITE_NAME, SITE_DESCRIPTION, CONTACT_PARTS } from '../lib/site';
 const { title, description = SITE_DESCRIPTION, image, type, publishedTime } = Astro.props;
 const base = siteBase.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
@@ -18,9 +18,10 @@ const nav = [
     <header class="site-header"><div class="header-inner">
       <a class="wordmark" href={sitePath('/')} aria-label={`${SITE_NAME} 홈`}>{SITE_NAME}<span>·</span></a>
       <nav class="main-nav" aria-label="주 메뉴">{nav.map((item) => <a class:list={[{ active: item.href === '/' ? path === '/' : path.startsWith(item.href.slice(0, -1)) }, 'nav-link']} href={sitePath(item.href)}>{item.label}</a>)}</nav>
-      <a class="header-note" href="mailto:hello@example.com">연락하기 <span aria-hidden="true">↗</span></a>
+      <button type="button" class="header-note contact-button" data-contact data-u={CONTACT_PARTS.u} data-d={CONTACT_PARTS.d}>연락하기 <span aria-hidden="true">↗</span></button>
     </div></header>
     <main><slot /></main>
     <script type="module" src={sitePath('scripts/copy-code.js')}></script>
+    <script src={sitePath('scripts/contact.js')} defer></script>
   </body>
 </html>
